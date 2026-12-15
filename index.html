@@ -125,6 +125,9 @@ ul.pts.small li { font-size: .9em; margin-bottom: 10px; }
 .foot { color: var(--dim); font-size: .72em; line-height: 1.5; margin-top: 18px; }
 .src  { color: var(--dim); font-size: .62em; line-height: 1.6; margin-top: 16px; word-break: break-all; }
 .src a { color: var(--dim); }
+/* Ссылка на файлы GLB из сравнения — внизу итогового слайда, цветом акцента, чтобы её было видно */
+.files { color: var(--dim); font-size: .95em; line-height: 1.6; margin-top: 26px; }
+.files a { color: var(--accent); }
 
 /* Таблицы сравнения */
 table.cmp { width: 100%; border-collapse: collapse; font-size: .95em; }
@@ -693,6 +696,11 @@ figure.shot.banner .ph { height: 60px; }
       <div style="line-height:1.6; margin-top:10px; color:var(--dim);" data-t="s10_p2"></div>
     </div>
   </div>
+  <!-- Адрес — в разметке, в T только подписи. Без /u/1/: это номер аккаунта в браузере автора, у других открыл бы не тот -->
+  <div class="files">
+    <span data-t="s10_files"></span>
+    <a href="https://drive.google.com/drive/folders/1-vExs2KfJ6KeKWJVXoQSs4JSsUBOYBtj" target="_blank" rel="noopener" data-t="s10_files_a"></a>
+  </div>
 </div>
 
 </div><!-- /slides-container -->
@@ -843,7 +851,9 @@ const T = {
     s10_b6: '<b>Small models</b> stay practically on the current spec: we only duplicate the UV channel into the second one.',
     s10_p_t: 'Proposal',
     s10_p: 'Allow two UV channels in the spec: channel 1 for the material, tiled at any scale; channel 2 for AO.',
-    s10_p2: 'Our GLB and USD exporters already write the second channel.'
+    s10_p2: 'Our GLB and USD exporters already write the second channel.',
+    s10_files: 'GLB files used in the comparison — sofa and bookshelf, current spec (_AO_1) and two channels (_AO_2):',
+    s10_files_a: 'Google Drive folder'
   },
 
   fr: {
@@ -970,7 +980,9 @@ const T = {
     s10_b6: '<b>Les petits modèles</b> restent pratiquement sur la spécification actuelle : nous nous contentons de dupliquer le canal UV 1 dans le canal 2.',
     s10_p_t: 'Proposition',
     s10_p: 'Autoriser deux canaux UV dans la spécification : canal 1 pour le matériau, répété à n’importe quelle échelle ; canal 2 pour l’AO.',
-    s10_p2: 'Nos modules d’export GLB et USD écrivent déjà le second canal.'
+    s10_p2: 'Nos modules d’export GLB et USD écrivent déjà le second canal.',
+    s10_files: 'Les fichiers GLB comparés — canapé et bibliothèque, spécification actuelle (_AO_1) et deux canaux (_AO_2) :',
+    s10_files_a: 'dossier Google Drive'
   },
 
   ru: {
@@ -1097,7 +1109,9 @@ const T = {
     s10_b6: '<b>Маленькие модели</b> остаются практически на той же спецификации: мы только дублируем UV-канал во второй.',
     s10_p_t: 'Предложение',
     s10_p: 'Разрешить в спецификации два UV-канала: канал 1 — материал с тайлингом в любом масштабе, канал 2 — AO.',
-    s10_p2: 'Наши экспортёры GLB и USD уже пишут второй канал.'
+    s10_p2: 'Наши экспортёры GLB и USD уже пишут второй канал.',
+    s10_files: 'Файлы GLB из сравнения — диван и шкаф, сейчас (_AO_1) и два канала (_AO_2):',
+    s10_files_a: 'папка на Google Drive'
   }
 };
 
