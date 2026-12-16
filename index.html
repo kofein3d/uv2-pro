@@ -125,9 +125,11 @@ ul.pts.small li { font-size: .9em; margin-bottom: 10px; }
 .foot { color: var(--dim); font-size: .72em; line-height: 1.5; margin-top: 18px; }
 .src  { color: var(--dim); font-size: .62em; line-height: 1.6; margin-top: 16px; word-break: break-all; }
 .src a { color: var(--dim); }
-/* Ссылка на файлы GLB из сравнения — внизу итогового слайда, цветом акцента, чтобы её было видно */
+/* Ссылка на файлы GLB из сравнения — под пунктами итогового слайда, цветом акцента, чтобы её было видно; не переносится */
 .files { color: var(--dim); font-size: .95em; line-height: 1.6; margin-top: 26px; }
-.files a { color: var(--accent); }
+.files a { color: var(--accent); white-space: nowrap; }
+/* Диапазон «≈ 23–27 ГБ» не рвать: после короткого тире браузер переносит строку */
+.nw { white-space: nowrap; }
 
 /* Таблицы сравнения */
 table.cmp { width: 100%; border-collapse: collapse; font-size: .95em; }
@@ -681,25 +683,41 @@ figure.shot.banner .ph { height: 60px; }
 <!-- ═══════════════ СЛАЙД 11 — Итог -->
 <div class="slide" id="s10">
   <div class="slide-title" data-t="s10_title"></div>
-  <div class="cols-wide">
-    <ul class="pts">
-      <li data-t="s10_b1"></li>
-      <li data-t="s10_b2"></li>
-      <li data-t="s10_b3"></li>
-      <li data-t="s10_b4"></li>
-      <li data-t="s10_b5"></li>
-      <li data-t="s10_b6"></li>
-    </ul>
-    <div class="panel k-new">
-      <div class="panel-title" data-t="s10_p_t"></div>
-      <div style="line-height:1.6; font-size:1.1em;" data-t="s10_p"></div>
-      <div style="line-height:1.6; margin-top:10px; color:var(--dim);" data-t="s10_p2"></div>
+  <!-- Правая колонка шире обычной: в ней две панели (предложение + сцены), а в левой под пунктами есть место.
+       С обычными 1.05fr/1fr французский текст давал полосу прокрутки на 1600×900 -->
+  <div class="cols-wide" style="grid-template-columns: 1fr 1.3fr;">
+    <div>
+      <ul class="pts">
+        <li data-t="s10_b1"></li>
+        <li data-t="s10_b2"></li>
+        <li data-t="s10_b3"></li>
+        <li data-t="s10_b4"></li>
+        <li data-t="s10_b5"></li>
+        <li data-t="s10_b6"></li>
+      </ul>
+      <!-- Ссылка — под пунктами в левой колонке: во всю ширину под колонками на 1366×768 уходила под точки навигации.
+           Адрес — в разметке, в T только подписи. Без /u/1/: это номер аккаунта в браузере автора, у других открыл бы не тот -->
+      <div class="files">
+        <span data-t="s10_files"></span>
+        <a href="https://drive.google.com/drive/folders/1-vExs2KfJ6KeKWJVXoQSs4JSsUBOYBtj" target="_blank" rel="noopener" data-t="s10_files_a"></a>
+      </div>
     </div>
-  </div>
-  <!-- Адрес — в разметке, в T только подписи. Без /u/1/: это номер аккаунта в браузере автора, у других открыл бы не тот -->
-  <div class="files">
-    <span data-t="s10_files"></span>
-    <a href="https://drive.google.com/drive/folders/1-vExs2KfJ6KeKWJVXoQSs4JSsUBOYBtj" target="_blank" rel="noopener" data-t="s10_files_a"></a>
+    <div>
+      <div class="panel k-new">
+        <div class="panel-title" data-t="s10_p_t"></div>
+        <div style="line-height:1.6; font-size:1.1em;" data-t="s10_p"></div>
+        <div style="line-height:1.6; margin-top:10px; color:var(--dim);" data-t="s10_p2"></div>
+      </div>
+      <!-- Сцены (порядок — по просьбе пользователя): сначала модели, из которых собирают сцены (s1), и цифры по ним (s2),
+           затем «кроме того» — пол, стены, фасады (s3). Видеопамять — расчёт слайда 7 на одну модель
+           (сейчас 2,3–2,7 ГБ, два канала 0,7–1,0 ГБ) × 10 предметов. Пол 500 × 400 см × 18 пикс./см (плотность по ТЗ) = 9000 × 7200 → 16K -->
+      <div class="panel" style="margin-top:18px; font-size:.95em;">
+        <div class="panel-title" data-t="s10_s_t"></div>
+        <div style="line-height:1.6;" data-t="s10_s1"></div>
+        <div style="line-height:1.6; margin-top:10px;" data-t="s10_s2"></div>
+        <div style="line-height:1.6; margin-top:10px;" data-t="s10_s3"></div>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -852,6 +870,10 @@ const T = {
     s10_p_t: 'Proposal',
     s10_p: 'Allow two UV channels in the spec: channel 1 for the material, tiled at any scale; channel 2 for AO.',
     s10_p2: 'Our GLB and USD exporters already write the second channel.',
+    s10_s_t: 'Scenes: interiors and exteriors',
+    s10_s1: 'Interior and exterior scenes are filled with models like our sofa and bookshelf, and every model brings its own set of textures into the scene. With two channels that set is smaller: the bookshelf has one set of wood textures instead of seven identical ones, the sofa one set of fabric textures instead of five. In a scene, the difference is multiplied by the number of models.',
+    s10_s2: 'Ten pieces like the sofa and the bookshelf, by the estimate on slide 7: <span class="nw">≈ 23–27 GB</span> of video memory today, <span class="nw">≈ 7–10 GB</span> with two channels.',
+    s10_s3: 'In addition, floors, walls, facades and ground in the scenes themselves are covered with repeating textures: a unique texture just for the floor of a 5 × 4 m room, at the density the current spec requires, would be 9000 × 7200 pixels, which means 16K. Models on two channels follow the same principle.',
     s10_files: 'GLB files used in the comparison — sofa and bookshelf, current spec (_AO_1) and two channels (_AO_2):',
     s10_files_a: 'Google Drive folder'
   },
@@ -981,6 +1003,10 @@ const T = {
     s10_p_t: 'Proposition',
     s10_p: 'Autoriser deux canaux UV dans la spécification : canal 1 pour le matériau, répété à n’importe quelle échelle ; canal 2 pour l’AO.',
     s10_p2: 'Nos modules d’export GLB et USD écrivent déjà le second canal.',
+    s10_s_t: 'Scènes : intérieur et extérieur',
+    s10_s1: 'Les scènes d’intérieur et d’extérieur sont meublées de modèles comme notre canapé et notre bibliothèque, et chaque modèle y apporte son propre jeu de textures. Avec deux canaux, ce jeu est plus léger : la bibliothèque a un seul jeu de textures de bois au lieu de sept identiques, le canapé un seul jeu de textures de tissu au lieu de cinq. Dans une scène, cette différence est multipliée par le nombre de modèles.',
+    s10_s2: 'Pour dix meubles comparables au canapé et à la bibliothèque, selon le calcul de la diapositive 7 : environ 23 à 27 Go de mémoire vidéo aujourd’hui, contre 7 à 10 Go avec deux canaux.',
+    s10_s3: 'Par ailleurs, dans les scènes elles-mêmes, les sols, les murs, les façades et le terrain sont couverts de textures répétées : une seule texture couvrant tout le sol d’une pièce de 5 × 4 m, à la densité qu’exige la spécification actuelle, ferait 9000 × 7200 pixels, soit une texture 16K. Les modèles à deux canaux suivent le même principe.',
     s10_files: 'Les fichiers GLB comparés — canapé et bibliothèque, spécification actuelle (_AO_1) et deux canaux (_AO_2) :',
     s10_files_a: 'dossier Google Drive'
   },
@@ -1110,6 +1136,10 @@ const T = {
     s10_p_t: 'Предложение',
     s10_p: 'Разрешить в спецификации два UV-канала: канал 1 — материал с тайлингом в любом масштабе, канал 2 — AO.',
     s10_p2: 'Наши экспортёры GLB и USD уже пишут второй канал.',
+    s10_s_t: 'Сцены: интерьер и экстерьер',
+    s10_s1: 'Интерьерные и экстерьерные сцены наполняют моделями вроде наших дивана и шкафа, и каждая модель приносит в сцену свой набор текстур. С двумя каналами этот набор меньше: у шкафа один набор текстур дерева вместо семи одинаковых, у дивана один набор ткани вместо пяти. В сцене эта разница умножается на число моделей.',
+    s10_s2: 'Десять предметов уровня дивана и шкафа, по расчёту со слайда 7: сейчас <span class="nw">≈ 23–27 ГБ</span> видеопамяти, с двумя каналами <span class="nw">≈ 7–10 ГБ</span>.',
+    s10_s3: 'Кроме того, пол, стены, фасады и землю в самих сценах покрывают повторяющимися текстурами: уникальная текстура только на пол комнаты 5 × 4 м по требованиям текущей спецификации (ТЗ) — это 9000 × 7200 пикселей, то есть 16K. Модели на двух каналах устроены по тому же принципу.',
     s10_files: 'Файлы GLB из сравнения — диван и шкаф, сейчас (_AO_1) и два канала (_AO_2):',
     s10_files_a: 'папка на Google Drive'
   }
